@@ -1,15 +1,16 @@
 package com.akkachat;
 
-import akka.actor.ActorRef;
-import akka.actor.ActorSystem;
-import akka.actor.DeadLetter;
-import akka.actor.Props;
-import akka.testkit.JavaTestKit;
-import akka.testkit.TestActorRef;
-import akka.testkit.TestProbe;
+import org.apache.pekko.actor.ActorRef;
+import org.apache.pekko.actor.ActorSystem;
+import org.apache.pekko.actor.DeadLetter;
+import org.apache.pekko.actor.Props;
+import org.apache.pekko.testkit.javadsl.TestKit;
+import org.apache.pekko.testkit.TestActorRef;
+import org.apache.pekko.testkit.TestProbe;
 import junit.framework.TestCase;
 import org.junit.Test;
 
+import java.time.Duration;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -49,7 +50,7 @@ public class ChatroomTest extends TestCase {
 
     @Test
     public void testShouldSendHistoryWhenUserJoin() {
-        new JavaTestKit(system) {{
+        new TestKit(system) {{
             //Given
             Props props = Props.create(Chatroom.class);
             TestActorRef<Chatroom> ref = TestActorRef.create(system, props);
@@ -65,7 +66,7 @@ public class ChatroomTest extends TestCase {
             //Then
             List expected = new ArrayList<Messages.PostToChatroom>();
             expected.add(msg);
-            expectMsgEquals(duration("1 second"), expected);
+            expectMsgEquals(Duration.ofSeconds(1), expected);
         }};
     }
 

@@ -1,10 +1,10 @@
 package com.akkademy;
 
-import akka.actor.ActorRef;
-import akka.actor.ActorSystem;
-import akka.actor.Props;
-import akka.contrib.pattern.ClusterReceptionistExtension;
-import akka.routing.BalancingPool;
+import org.apache.pekko.actor.ActorRef;
+import org.apache.pekko.actor.ActorSystem;
+import org.apache.pekko.actor.Props;
+import org.apache.pekko.cluster.client.ClusterClientReceptionist;
+import org.apache.pekko.routing.BalancingPool;
 
 public class Main {
     public static void main(String... args) {
@@ -13,7 +13,7 @@ public class Main {
 
         ActorRef workers = system.actorOf(new BalancingPool(5).props(Props.create(ArticleParseActor.class)), "workers");
 
-        ((ClusterReceptionistExtension) akka.contrib.pattern.ClusterReceptionistExtension.apply(system)).
+        ClusterClientReceptionist.get(system).
                 registerService(workers);
     }
 }

@@ -1,7 +1,6 @@
 package com.akkademy;
 
-import akka.actor.AbstractActor;
-import akka.japi.pf.ReceiveBuilder;
+import org.apache.pekko.actor.AbstractActor;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -16,14 +15,17 @@ public class TestCameoActor extends AbstractActor {
 
     private TestCameoActor(CompletableFuture futureToComplete) {
         this.futureToComplete = futureToComplete;
+    }
 
-        receive(ReceiveBuilder.
+    @Override
+    public Receive createReceive() {
+        return receiveBuilder().
                 match(String.class, x -> {
                             articles.add(x);
                             if (articles.size() == 2000) {
                                 futureToComplete.complete("OK!");
                             }
                         }
-                ).build());
+                ).build();
     }
 }

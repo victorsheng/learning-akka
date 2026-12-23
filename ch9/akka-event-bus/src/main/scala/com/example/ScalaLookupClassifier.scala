@@ -1,7 +1,7 @@
 package com.example
 
-import akka.actor.ActorRef
-import akka.event.{LookupClassification, EventBus}
+import org.apache.pekko.actor.ActorRef
+import org.apache.pekko.event.{LookupClassification, EventBus}
 
 class ScalaLookupClassifier extends EventBus with LookupClassification {
     type Event = EventBusMessage

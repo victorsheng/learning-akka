@@ -1,6 +1,6 @@
 package com.example
 
-import akka.actor.ActorSystem
+import org.apache.pekko.actor.ActorSystem
 
 object ApplicationMain extends App {
   val system = ActorSystem("MyActorSystem")
@@ -8,5 +8,5 @@ object ApplicationMain extends App {
   pingActor ! "message1"
   pingActor ! "message2"
   pingActor ! "message3"
-  system.shutdown()
+  system.terminate()
 }

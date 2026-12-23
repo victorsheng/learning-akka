@@ -1,14 +1,16 @@
 package com.akkademy
 
-import akka.actor.{ActorRef, ActorSystem, Props}
-import akka.routing.RoundRobinPool
+import org.apache.pekko.actor.{ActorRef, ActorSystem, Props}
+import org.apache.pekko.routing.RoundRobinPool
 import com.akkademy.TestHelper.TestCameoActor
-import org.scalatest.{FlatSpec, Matchers}
+import org.scalatest.flatspec.AnyFlatSpec
+import org.scalatest.matchers.should.Matchers
 
 import scala.concurrent.duration._
+import scala.language.postfixOps
 import scala.concurrent.{Await, Future, Promise}
 
-class ArticleParseWithActorsSpec extends FlatSpec with Matchers {
+class ArticleParseWithActorsSpec extends AnyFlatSpec with Matchers {
   val system = ActorSystem()
 
   val workerRouter: ActorRef =

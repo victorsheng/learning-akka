@@ -1,14 +1,16 @@
 package com.akkachat
 
-import akka.actor.{ActorSystem, Props}
-import akka.testkit.{ImplicitSender, TestActorRef, TestKit, TestProbe}
-import org.scalatest.{FunSpecLike, Matchers}
+import org.apache.pekko.actor.{ActorSystem, Props}
+import org.apache.pekko.testkit.{ImplicitSender, TestActorRef, TestKit, TestProbe}
+import org.scalatest.funspec.AnyFunSpecLike
+import org.scalatest.matchers.should.Matchers
 
 import scala.concurrent.duration._
+import scala.language.postfixOps
 
 class ChatroomSpec(_system: ActorSystem) extends TestKit(_system)
   with ImplicitSender
-  with FunSpecLike with Matchers {
+  with AnyFunSpecLike with Matchers {
 
   describe("Given a Chatroom has no users"){
     val props: Props = Props.create(classOf[Chatroom])

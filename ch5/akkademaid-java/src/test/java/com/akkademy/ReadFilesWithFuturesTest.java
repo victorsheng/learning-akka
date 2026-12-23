@@ -1,11 +1,10 @@
 package com.akkademy;
 
-import akka.actor.AbstractActor;
-import akka.actor.ActorRef;
-import akka.actor.ActorSystem;
-import akka.actor.Props;
-import akka.japi.pf.ReceiveBuilder;
-import akka.routing.RoundRobinPool;
+import org.apache.pekko.actor.AbstractActor;
+import org.apache.pekko.actor.ActorRef;
+import org.apache.pekko.actor.ActorSystem;
+import org.apache.pekko.actor.Props;
+import org.apache.pekko.routing.RoundRobinPool;
 import akkademy.ArticleParseActor;
 import akkademy.ArticleParser;
 import akkademy.ParseArticle;

@@ -2,11 +2,13 @@ name := """akkademy-db"""
 
 version := "0.0.1-SNAPSHOT"
 
-scalaVersion := "2.11.1"
+scalaVersion := "2.13.18"
+
+lazy val pekkoVersion = "1.7.1"
 
 libraryDependencies ++= Seq(
-  "com.typesafe.akka" %% "akka-actor" % "2.3.6",
-  "com.typesafe.akka" %% "akka-testkit" % "2.3.6" % "test",
-  "junit"             % "junit"           % "4.11"  % "test",
-  "com.novocode"      % "junit-interface" % "0.11"  % "test"
+  "org.apache.pekko" %% "pekko-actor" % pekkoVersion,
+  "org.apache.pekko" %% "pekko-testkit" % pekkoVersion % "test",
+  "junit"             % "junit"           % "4.13.2" % "test",
+  "com.github.sbt"    % "junit-interface" % "0.13.3" % "test"
 )

@@ -1,15 +1,17 @@
 package com.akkademy
 
-import akka.actor.{Status, ActorSystem, Props}
-import akka.testkit.{TestActorRef, TestProbe}
-import akka.util.Timeout
+import org.apache.pekko.actor.{Status, ActorSystem, Props}
+import org.apache.pekko.testkit.{TestActorRef, TestProbe}
+import org.apache.pekko.util.Timeout
 import com.akkademy.messages.{GetRequest, SetRequest}
 import com.typesafe.config.ConfigFactory
-import org.scalatest.{FunSpec, Matchers}
+import org.scalatest.funspec.AnyFunSpec
+import org.scalatest.matchers.should.Matchers
 
 import scala.concurrent.duration._
+import scala.language.postfixOps
 
-class HotswapClientActorSpec extends FunSpec with Matchers {
+class HotswapClientActorSpec extends AnyFunSpec with Matchers {
   implicit val system = ActorSystem("test-system", ConfigFactory.defaultReference())
   implicit val timeout = Timeout(5 seconds)
 

@@ -1,7 +1,7 @@
 package com.akkademy
 
-import akka.actor.Actor
-import akka.event.Logging
+import org.apache.pekko.actor.Actor
+import org.apache.pekko.event.Logging
 import com.akkademy.messages.{GetRequest, SetRequest}
 
 import scala.collection.mutable.HashMap

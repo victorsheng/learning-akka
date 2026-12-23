@@ -52,19 +52,19 @@ Preparation
 Before attempting to work with the akkademy-db-client-* projects, you'll need to publish the akkademy-db-java and/or akkademy-db-server projects. Change into their root folder and then execute the "publish-local" target:
 
     cd akkademy-db-java
-    activator publish-local
+    sbt publishLocal
 
     cd akkademy-db-scala
-    activator publish-local
+    sbt publishLocal
 
 The client projects depend on those artifacts for the messages.
 You can run the database by changing in the folder and executing the "run" target:
 
     cd akkademy-db-java
-    activator run
+    sbt run
 
     cd akkademy-db-scala
-    activator run
+    sbt run
 
 The appropriate database must be running for the akkademy-db-client-* tests to run
 
@@ -80,7 +80,7 @@ The unit test for this project demonstrates numerous ways of working with future
 To run the tests, execute the test target:
 
     cd futures-examples-java
-    activator test
+    sbt test
 
 #### Expected Output
 
@@ -97,7 +97,7 @@ s. It's a good project to play around in!
 To run the tests, execute the test target:
 
     cd futures-examples-java
-    activator test
+    sbt test
 
 #### Expected Output
 
@@ -132,7 +132,7 @@ The tests in this project will attempt to talk over the network to the running i
 With akkademy-db-java running, execute the "test" target
 
     cd akkademy-db-client-java
-    activator test
+    sbt test
 
 You should see the following output:
 
@@ -145,7 +145,7 @@ The tests in this project will attempt to talk over the network to the running i
 With akkademy-db-scala running, execute the "test" target
 
     cd akkademy-db-client-scala
-    activator test
+    sbt test
 
 You should see the following output:
 

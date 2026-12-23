@@ -1,18 +1,19 @@
-import akka.actor.Status.Failure
-import akka.actor.{ActorSystem, Props}
-import akka.pattern.ask
-import akka.testkit.TestProbe
-import akka.util.Timeout
+import org.apache.pekko.actor.Status.Failure
+import org.apache.pekko.actor.{ActorSystem, Props}
+import org.apache.pekko.pattern.ask
+import org.apache.pekko.testkit.TestProbe
+import org.apache.pekko.util.Timeout
 import com.akkademy.messages.{GetRequest, SetRequest}
 import com.akkademy._
-import org.scalatest.{FunSpec, Matchers}
+import org.scalatest.funspec.AnyFunSpec
+import org.scalatest.matchers.should.Matchers
 
 import scala.concurrent.Await
 import scala.concurrent.duration._
 
-class AskAndTellDemoSpec extends FunSpec with Matchers {
+class AskAndTellDemoSpec extends AnyFunSpec with Matchers {
   implicit val system = ActorSystem("test")
-  implicit val timeout = Timeout(10 seconds)
+  implicit val timeout = Timeout(10.seconds)
 
   describe("ask demo") {
     val cacheProbe = TestProbe()
@@ -39,7 +40,7 @@ class AskAndTellDemoSpec extends FunSpec with Matchers {
 
       cacheProbe.expectMsgType[SetRequest] //Article will be cached.
 
-      val parsedArticle = Await.result(f, 10 seconds)
+      val parsedArticle = Await.result(f, 10.seconds)
       parsedArticle.toString should include("I’ve been writing a lot in emacs lately")
       parsedArticle.toString should not include("<body>")
     }
@@ -51,7 +52,7 @@ class AskAndTellDemoSpec extends FunSpec with Matchers {
       cacheProbe.expectMsgType[GetRequest]
       cacheProbe.reply(de.l3s.boilerpipe.extractors.ArticleExtractor.INSTANCE.getText(Articles.article1))
 
-      val parsedArticle = Await.result(f, 10 seconds)
+      val parsedArticle = Await.result(f, 10.seconds)
       parsedArticle.toString should include("I’ve been writing a lot in emacs lately")
       parsedArticle.toString should not include("<body>")
     }
@@ -81,7 +82,7 @@ class AskAndTellDemoSpec extends FunSpec with Matchers {
 
       cacheProbe.expectMsgType[SetRequest] //Article will be cached.
 
-      val parsedArticle = Await.result(f, 10 seconds)
+      val parsedArticle = Await.result(f, 10.seconds)
       parsedArticle.toString should include("I’ve been writing a lot in emacs lately")
       parsedArticle.toString should not include("<body>")
     }
@@ -94,7 +95,7 @@ class AskAndTellDemoSpec extends FunSpec with Matchers {
       cacheProbe.reply(de.l3s.boilerpipe.extractors.ArticleExtractor.INSTANCE.getText(Articles.article1)
       )
 
-      val parsedArticle = Await.result(f, 10 seconds)
+      val parsedArticle = Await.result(f, 10.seconds)
       parsedArticle.toString should include("I’ve been writing a lot in emacs lately")
       parsedArticle.toString should not include("<body>")
     }

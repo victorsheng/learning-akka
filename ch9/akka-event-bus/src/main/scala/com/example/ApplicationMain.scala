@@ -1,6 +1,6 @@
 package com.example
 
-import akka.actor.{Actor, ActorSystem, Props}
+import org.apache.pekko.actor.{Actor, ActorSystem, Props}
 
 object ApplicationMain extends App {
   val system = ActorSystem("MyActorSystem")

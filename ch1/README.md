@@ -14,7 +14,7 @@ After completing chapter 1 content, you should ensure you can run the unit tests
 
 - Change into your desired project
 - Run: 
-    $ activator test
+    $ sbt test
 
 Expected Output of Java Project
 -------------------------------

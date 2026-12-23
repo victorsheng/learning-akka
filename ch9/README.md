@@ -14,7 +14,7 @@ Example of akka project with logging configuration (slf4j + logback.)
 You can run the application like so:
 
     cd akka-logging
-    activator run
+    sbt run
 
 You'll see output like this:
 
@@ -35,7 +35,7 @@ Example of using Java and Scala agents. The main executes both the Java and Scal
 run the application like this:
 
     cd akka-agent
-    activator run
+    sbt run
 
 Expected output:
 
@@ -54,7 +54,7 @@ Demonstrates Pub/Sub behavior with Java and Scala Akka Event Bus. Application ma
 To run
 
     cd akka-event-bus
-    activator run
+    sbt run
 
 Expected output:
 

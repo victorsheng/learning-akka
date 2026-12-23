@@ -1,7 +1,7 @@
 //#full-example
 package com.example
 
-import akka.actor.{Actor, ActorLogging, ActorRef, ActorSystem, Props}
+import org.apache.pekko.actor.{Actor, ActorLogging, ActorRef, ActorSystem, Props}
 
 //#greeter-companion伙伴
 //#greeter-messages

@@ -1,9 +1,11 @@
 //#full-example
 package com.example
 
-import org.scalatest.{ BeforeAndAfterAll, WordSpecLike, Matchers }
-import akka.actor.ActorSystem
-import akka.testkit.{ TestKit, TestProbe }
+import org.scalatest.BeforeAndAfterAll
+import org.scalatest.matchers.should.Matchers
+import org.scalatest.wordspec.AnyWordSpecLike
+import org.apache.pekko.actor.ActorSystem
+import org.apache.pekko.testkit.{ TestKit, TestProbe }
 import scala.concurrent.duration._
 import scala.language.postfixOps
 import Greeter._
@@ -13,13 +15,13 @@ import Printer._
 class AkkaQuickstartSpec(_system: ActorSystem)
   extends TestKit(_system)
   with Matchers
-  with WordSpecLike
+  with AnyWordSpecLike
   with BeforeAndAfterAll {
   //#test-classes
 
   def this() = this(ActorSystem("AkkaQuickstartSpec"))
 
-  override def afterAll: Unit = {
+  override def afterAll(): Unit = {
     shutdown(system)
   }
 

@@ -1,13 +1,13 @@
 package com.example;
 
-import akka.actor.UntypedActor;
-import akka.actor.Props;
-import akka.actor.ActorRef;
-import akka.japi.Creator;
-import akka.event.Logging;
-import akka.event.LoggingAdapter;
+import org.apache.pekko.actor.AbstractActor;
+import org.apache.pekko.actor.Props;
+import org.apache.pekko.actor.ActorRef;
+import org.apache.pekko.japi.Creator;
+import org.apache.pekko.event.Logging;
+import org.apache.pekko.event.LoggingAdapter;
 
-public class PingActor extends UntypedActor {
+public class PingActor extends AbstractActor {
     LoggingAdapter log = Logging.getLogger(getContext().system(), this);
 
     public static Props props() {
@@ -32,7 +32,12 @@ public class PingActor extends UntypedActor {
     private int counter = 0;
     private ActorRef pongActor = getContext().actorOf(PongActor.props(), "pongActor");
 
-    public void onReceive(Object message) throws Exception {
+    @Override
+    public Receive createReceive() {
+        return receiveBuilder().matchAny(this::handle).build();
+    }
+
+    private void handle(Object message) throws Exception {
         if (message instanceof Initialize) {
             log.info("In PingActor - starting ping-pong");
             pongActor.tell(new PingMessage("ping"), getSelf());
@@ -41,7 +46,7 @@ public class PingActor extends UntypedActor {
             log.info("In PingActor - received message: {}", pong.getText());
             counter += 1;
             if (counter == 3) {
-                getContext().system().shutdown();
+                getContext().system().terminate();
             } else {
                 getSender().tell(new PingMessage("ping"), getSelf());
             }

@@ -1,13 +1,12 @@
 package com.example;
 
-import akka.actor.ActorSystem;
-import akka.actor.ActorRef;
-import akka.pattern.CircuitBreaker;
-import akka.pattern.Patterns;
-import akka.util.Timeout;
-import scala.concurrent.Future;
-import scala.concurrent.duration.FiniteDuration;
-import static scala.compat.java8.FutureConverters.*;
+import org.apache.pekko.actor.ActorSystem;
+import org.apache.pekko.actor.ActorRef;
+import org.apache.pekko.pattern.CircuitBreaker;
+import org.apache.pekko.pattern.Patterns;
+
+import java.time.Duration;
+import java.util.concurrent.CompletionStage;
 
 /**
  * Modified version of the new project from typesafe demonstrating mailbox config
@@ -18,38 +17,38 @@ public class ApplicationMain {
 
     public static void main(String[] args) {
         ActorSystem system = ActorSystem.create("MyActorSystem");
-        ActorRef pingActorWithMailbox = system.actorOf(PingActor.props().withMailbox("akka.actor.boundedmailbox"), "pingActor");
+        ActorRef pingActorWithMailbox = system.actorOf(PingActor.props().withMailbox("pekko.actor.boundedmailbox"), "pingActor");
 
         pingActorWithMailbox.tell(new PingActor.Initialize(), null);
 
-        ActorRef pongActor = system.actorOf(PingActor.props().withMailbox("akka.actor.boundedmailbox"), "pingActor2");
+        ActorRef pongActor = system.actorOf(PingActor.props().withMailbox("pekko.actor.boundedmailbox"), "pingActor2");
 
         CircuitBreaker breaker =
-                new CircuitBreaker(system.scheduler(),
+                new CircuitBreaker(system.dispatcher(),
+                        system.scheduler(),
                         1,
-                        FiniteDuration.create(1, "second"),
-                        FiniteDuration.create(1, "second"),
-                        system.dispatcher()).
-                        onOpen(() -> {
+                        Duration.ofSeconds(1),
+                        Duration.ofSeconds(1)).
+                        addOnOpenListener(() -> {
                             System.out.println("circuit breaker opened!");
                         }).
-                        onClose(() -> {
+                        addOnCloseListener(() -> {
                             System.out.println("circuit breaker closed!");
                         }).
-                        onHalfOpen(() -> {
+                        addOnHalfOpenListener(() -> {
                             System.out.println("circuit breaker half opened!");
                         });
 
-        Timeout timeout = Timeout.longToTimeout(2000L);
+        Duration timeout = Duration.ofMillis(2000L);
 
-        Future future1 = breaker.callWithCircuitBreaker(()
+        CompletionStage<Object> future1 = breaker.callWithCircuitBreakerCS(()
                 -> Patterns.ask(pongActor, new PingActor.PingMessage("ping"), timeout));
 
-        Future future2 = breaker.callWithCircuitBreaker(()
+        CompletionStage<Object> future2 = breaker.callWithCircuitBreakerCS(()
                 -> Patterns.ask(pongActor, new PingActor.PingMessage("ping"), timeout));
 
 
-        toJava(future1).handle((x,t) -> {
+        future1.handle((x,t) -> {
             if(t != null){
                 System.out.println("got it: " + x);
             }else{
@@ -58,7 +57,7 @@ public class ApplicationMain {
             return null;
         });
 
-        toJava(future2).handle((x,t) -> {
+        future2.handle((x,t) -> {
             if(t != null){
                 System.out.println("got it: " + x);
             }else{
@@ -69,7 +68,7 @@ public class ApplicationMain {
 
         //play around with sending futures and see how the breaker responds
 
-        system.awaitTermination();
+        system.getWhenTerminated().toCompletableFuture().join();
     }
 
 }

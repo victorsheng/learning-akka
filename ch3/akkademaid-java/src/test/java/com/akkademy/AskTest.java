@@ -1,21 +1,21 @@
 package com.akkademy;
 
-import akka.actor.ActorRef;
-import akka.actor.ActorSystem;
-import akka.actor.Props;
-import akka.actor.Status;
-import akka.testkit.TestProbe;
-import akka.util.Timeout;
+import org.apache.pekko.actor.ActorRef;
+import org.apache.pekko.actor.ActorSystem;
+import org.apache.pekko.actor.Props;
+import org.apache.pekko.actor.Status;
+import org.apache.pekko.testkit.TestProbe;
+import org.apache.pekko.util.Timeout;
 import com.akkademy.messages.GetRequest;
 import org.junit.Test;
 import scala.concurrent.Await;
 import scala.concurrent.Future;
 
-import static akka.pattern.Patterns.ask;
+import static org.apache.pekko.pattern.Patterns.ask;
 
 public class AskTest {
     ActorSystem system = ActorSystem.create("testSystem");
-    Timeout timeout = Timeout.longToTimeout(10000);
+    Timeout timeout = Timeout.create(java.time.Duration.ofSeconds(10));
 
     TestProbe cacheProbe = new TestProbe(system);
     TestProbe httpClientProbe = new TestProbe(system);

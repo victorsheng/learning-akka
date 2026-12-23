@@ -1,9 +1,9 @@
 package com.akkademy
 
-import akka.actor.{ActorPath, ActorSystem}
-import akka.cluster.client.{ClusterClient, ClusterClientSettings}
-import akka.pattern.Patterns
-import akka.util.Timeout
+import org.apache.pekko.actor.{ActorPath, ActorSystem}
+import org.apache.pekko.cluster.client.{ClusterClient, ClusterClientSettings}
+import org.apache.pekko.pattern.Patterns
+import org.apache.pekko.util.Timeout
 
 import scala.concurrent.Await
 import scala.concurrent.duration.Duration
@@ -17,8 +17,8 @@ object ArticleParseClusterClient {
 
 
     val initialContacts = Set(
-      ActorPath.fromString("akka.tcp://Akkademy@127.0.0.1:2552/user/receptionist"),
-      ActorPath.fromString("akka.tcp://Akkademy@127.0.0.1:2551/user/receptionist"))
+      ActorPath.fromString("pekko://Akkademy@127.0.0.1:2552/system/receptionist"),
+      ActorPath.fromString("pekko://Akkademy@127.0.0.1:2551/system/receptionist"))
     val settings = ClusterClientSettings(system)
       .withInitialContacts(initialContacts)
 

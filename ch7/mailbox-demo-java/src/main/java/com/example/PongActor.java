@@ -1,12 +1,12 @@
 package com.example;
 
-import akka.actor.UntypedActor;
-import akka.actor.Props;
-import akka.japi.Creator;
-import akka.event.Logging;
-import akka.event.LoggingAdapter;
+import org.apache.pekko.actor.AbstractActor;
+import org.apache.pekko.actor.Props;
+import org.apache.pekko.japi.Creator;
+import org.apache.pekko.event.Logging;
+import org.apache.pekko.event.LoggingAdapter;
 
-public class PongActor extends UntypedActor {
+public class PongActor extends AbstractActor {
     LoggingAdapter log = Logging.getLogger(getContext().system(), this);
 
     public static Props props() {
@@ -25,7 +25,12 @@ public class PongActor extends UntypedActor {
         }
     }
 
-    public void onReceive(Object message) throws Exception {
+    @Override
+    public Receive createReceive() {
+        return receiveBuilder().matchAny(this::handle).build();
+    }
+
+    private void handle(Object message) throws Exception {
         if (message instanceof PingActor.PingMessage) {
             Thread.sleep(1000);
             PingActor.PingMessage ping = (PingActor.PingMessage) message;

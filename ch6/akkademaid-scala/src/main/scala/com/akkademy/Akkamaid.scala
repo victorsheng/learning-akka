@@ -1,8 +1,8 @@
 package com.akkademy
 
-import akka.actor.{ActorSystem, Props}
-import akka.cluster.client.ClusterClientReceptionist
-import akka.routing.BalancingPool
+import org.apache.pekko.actor.{ActorSystem, Props}
+import org.apache.pekko.cluster.client.ClusterClientReceptionist
+import org.apache.pekko.routing.BalancingPool
 
 object Main extends App {
   val system = ActorSystem("Akkademy")

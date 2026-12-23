@@ -1,14 +1,16 @@
 package pong
 
-import akka.actor.{ActorSystem, Props}
-import akka.pattern.ask
-import akka.util.Timeout
-import org.scalatest.{FunSpecLike, Matchers}
+import org.apache.pekko.actor.{ActorSystem, Props}
+import org.apache.pekko.pattern.ask
+import org.apache.pekko.util.Timeout
+import org.scalatest.funspec.AnyFunSpecLike
+import org.scalatest.matchers.should.Matchers
 
 import scala.concurrent.duration._
+import scala.language.postfixOps
 import scala.concurrent.{Promise, Await, Future}
 
-class ScalaAskExamplesTest extends FunSpecLike with Matchers {
+class ScalaAskExamplesTest extends AnyFunSpecLike with Matchers {
   val system = ActorSystem()
   implicit val timeout = Timeout(5 seconds)
   val pongActor = system.actorOf(Props(classOf[ScalaPongActor]))
@@ -30,7 +32,7 @@ class ScalaAskExamplesTest extends FunSpecLike with Matchers {
   describe("FutureExamples"){
     import scala.concurrent.ExecutionContext.Implicits.global
     it("should print to console"){
-      askPong("Ping").onSuccess({
+      askPong("Ping").foreach({
         case x: String => println("replied with: " + x)
       })
       Thread.sleep(100)
@@ -58,7 +60,7 @@ class ScalaAskExamplesTest extends FunSpecLike with Matchers {
     //doesn't actually test anything - demonstrates an effect. next test shows assertion.
 
     it("should effect on failure"){
-      askPong("causeError").onFailure{
+      askPong("causeError").failed.foreach{
         case e: Exception => println("Got exception")
       }
     }
@@ -69,7 +71,7 @@ class ScalaAskExamplesTest extends FunSpecLike with Matchers {
 
     it("should effect on failure (with assertion)"){
       val res = Promise()
-      askPong("causeError").onFailure{
+      askPong("causeError").failed.foreach{
         case e: Exception =>
           res.failure(new Exception("failed!"))
       }

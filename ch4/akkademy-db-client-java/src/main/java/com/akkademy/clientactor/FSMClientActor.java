@@ -1,7 +1,7 @@
 package com.akkademy.clientactor;
 
-import akka.actor.AbstractFSM;
-import akka.actor.ActorSelection;
+import org.apache.pekko.actor.AbstractFSM;
+import org.apache.pekko.actor.ActorSelection;
 import com.akkademy.messages.Connected;
 import com.akkademy.messages.Request;
 

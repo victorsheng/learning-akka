@@ -8,10 +8,34 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-    - uses: actions/checkout@v1
-    - name: Set up JDK 1.8
-      uses: actions/setup-java@v1
+    - uses: actions/checkout@v4
+    - name: 安装 JDK 8
+      uses: actions/setup-java@v4
       with:
-        java-version: 1.8
-    - name: Run tests
-      run: sbt test
+        distribution: zulu
+        java-version: 8
+    - name: 安装 sbt
+      uses: sbt/setup-sbt@v1
+    # 仓库根目录没有聚合工程，每个子目录都是独立的 sbt 工程，需逐个执行
+    - name: 发布示例间共用的本地依赖
+      run: |
+        for p in ch2/akkademy-db-java ch2/akkademy-db-scala ch4/akkademy-db-java ch4/akkademy-db-scala; do
+          (cd "$p" && sbt publishLocal)
+        done
+    # ch2 的两个 client 是集成测试，需要先启动远端 akkademy-db，这里只编译
+    - name: 编译并测试全部 sbt 工程
+      run: |
+        failed=""
+        for f in ch*/*/build.sbt; do
+          p=$(dirname "$f")
+          case "$p" in
+            ch2/akkademy-db-client-*) task="Test/compile" ;;
+            *) task="test" ;;
+          esac
+          echo "::group::$p ($task)"
+          (cd "$p" && sbt "$task") || failed="$failed $p"
+          echo "::endgroup::"
+        done
+        if [ -n "$failed" ]; then echo "失败的工程：$failed"; exit 1; fi
+    - name: 测试 Maven 工程
+      run: mvn -B -f akka-quickstart-scala/pom.xml test

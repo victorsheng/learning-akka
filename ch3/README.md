@@ -27,4 +27,4 @@ run the tests
 or
     cd akkademaid-scala
 
-    activator run
+    sbt test

@@ -2,11 +2,12 @@ name := """akkademaid-client-scala"""
 
 version := "1.0"
 
-scalaVersion := "2.12.6"
-lazy val akkaVersion = "2.5.16"
+scalaVersion := "2.13.18"
+
+lazy val pekkoVersion = "1.7.1"
 
 libraryDependencies ++= Seq(
-  "com.typesafe.akka" %% "akka-actor" % akkaVersion,
-  "com.typesafe.akka" %% "akka-cluster" % akkaVersion,
-  "com.typesafe.akka" %% "akka-contrib" % akkaVersion
+  "org.apache.pekko" %% "pekko-actor" % pekkoVersion,
+  "org.apache.pekko" %% "pekko-cluster" % pekkoVersion,
+  "org.apache.pekko" %% "pekko-cluster-tools" % pekkoVersion
 )

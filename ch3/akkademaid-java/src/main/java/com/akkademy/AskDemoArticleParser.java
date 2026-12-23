@@ -1,18 +1,16 @@
 package com.akkademy;
 
-import akka.actor.AbstractActor;
-import akka.actor.ActorRef;
-import akka.actor.ActorSelection;
-import akka.japi.pf.ReceiveBuilder;
-import akka.util.Timeout;
+import org.apache.pekko.actor.AbstractActor;
+import org.apache.pekko.actor.ActorRef;
+import org.apache.pekko.actor.ActorSelection;
+import org.apache.pekko.util.Timeout;
 import com.akkademy.messages.GetRequest;
-import scala.PartialFunction;
 
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.CompletionStage;
 
-import static akka.pattern.Patterns.ask;
-import static scala.compat.java8.FutureConverters.toJava;
+import static org.apache.pekko.pattern.Patterns.ask;
+import static scala.jdk.javaapi.FutureConverters.asJava;
 
 public class AskDemoArticleParser extends AbstractActor {
 
@@ -34,16 +32,17 @@ public class AskDemoArticleParser extends AbstractActor {
      * - 3 Extra actors
      * It's a bit simpler than the tell example.
      */
-    public PartialFunction receive() {
-        return ReceiveBuilder.
+    @Override
+    public Receive createReceive() {
+        return receiveBuilder().
                 match(ParseArticle.class, msg -> {
-                    final CompletionStage cacheResult = toJava(ask(cacheActor, new GetRequest(msg.url), timeout));
+                    final CompletionStage cacheResult = asJava(ask(cacheActor, new GetRequest(msg.url), timeout));
                     final CompletionStage result = cacheResult.handle((x, t) -> {
                         return (x != null)
                                 ? CompletableFuture.completedFuture(x)
-                                : toJava(ask(httpClientActor, msg.url, timeout)).
-                                thenCompose(rawArticle -> toJava(
-                                                ask(artcileParseActor,
+                                : asJava(ask(httpClientActor, msg.url, timeout)).
+                                thenCompose(rawArticle -> 
+                                                asJava(ask(artcileParseActor,
                                                         new ParseHtmlArticle(msg.url,
                                                                 ((HttpResponse) rawArticle).body), timeout))
                                 );
@@ -59,7 +58,7 @@ public class AskDemoArticleParser extends AbstractActor {
                             } else if(x instanceof String) //cached article
                                 senderRef.tell(x, self());
                         } else if( x == null )
-                            senderRef.tell(new akka.actor.Status.Failure((Throwable)t), self());
+                            senderRef.tell(new org.apache.pekko.actor.Status.Failure((Throwable)t), self());
                         return null;
                     });
 

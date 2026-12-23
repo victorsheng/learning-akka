@@ -1,12 +1,13 @@
 package com.akkademy
 
-import akka.actor.{Status, ActorSystem}
-import akka.testkit.{TestProbe, TestActorRef}
+import org.apache.pekko.actor.{Status, ActorSystem}
+import org.apache.pekko.testkit.{TestProbe, TestActorRef}
 import com.akkademy.messages.SetRequest
 import com.typesafe.config.ConfigFactory
-import org.scalatest.{FunSpecLike, Matchers}
+import org.scalatest.funspec.AnyFunSpecLike
+import org.scalatest.matchers.should.Matchers
 
-class AkkademyDbSpec extends FunSpecLike with Matchers {
+class AkkademyDbSpec extends AnyFunSpecLike with Matchers {
   implicit val system = ActorSystem("system", ConfigFactory.empty) //ignore config for remoting
 
   describe("akkademyDb") {

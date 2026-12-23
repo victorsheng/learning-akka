@@ -1,7 +1,7 @@
 package com.akkademy;
 
-import akka.actor.*;
-import akka.routing.RoundRobinPool;
+import org.apache.pekko.actor.*;
+import org.apache.pekko.routing.RoundRobinPool;
 import akkademy.ArticleParseActor;
 import akkademy.ParseArticle;
 import org.junit.Test;

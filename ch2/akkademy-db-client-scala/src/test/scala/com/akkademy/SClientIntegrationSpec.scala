@@ -1,11 +1,12 @@
 package com.akkademy
 
-import org.scalatest.{FunSpecLike, Matchers}
+import org.scalatest.funspec.AnyFunSpecLike
+import org.scalatest.matchers.should.Matchers
 import scala.concurrent.Await
 import scala.concurrent.duration._
 import scala.language.postfixOps
 
-class SClientIntegrationSpec extends FunSpecLike with Matchers {
+class SClientIntegrationSpec extends AnyFunSpecLike with Matchers {
   val client = new SClient("127.0.0.1:2552")
 
   describe("akkademyDbClient") {

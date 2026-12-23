@@ -1,6 +1,6 @@
 package com.akkademy
 
-import akka.actor.Actor
+import org.apache.pekko.actor.Actor
 
 import scala.concurrent.Promise
 import scala.util.Try

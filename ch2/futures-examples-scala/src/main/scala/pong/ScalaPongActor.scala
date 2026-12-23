@@ -1,6 +1,6 @@
 package pong
 
-import akka.actor.{Actor, Status}
+import org.apache.pekko.actor.{Actor, Status}
 
 class ScalaPongActor extends Actor {
   override def receive: Receive = {

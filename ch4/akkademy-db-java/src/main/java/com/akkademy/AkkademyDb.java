@@ -1,10 +1,9 @@
 package com.akkademy;
 
-import akka.actor.AbstractActor;
-import akka.actor.Status;
-import akka.event.Logging;
-import akka.event.LoggingAdapter;
-import akka.japi.pf.ReceiveBuilder;
+import org.apache.pekko.actor.AbstractActor;
+import org.apache.pekko.actor.Status;
+import org.apache.pekko.event.Logging;
+import org.apache.pekko.event.LoggingAdapter;
 import com.akkademy.messages.Connected;
 import com.akkademy.messages.GetRequest;
 import com.akkademy.messages.KeyNotFoundException;
@@ -20,7 +19,11 @@ public class AkkademyDb extends AbstractActor {
     public final Map<String, Object> map = new HashMap<String, Object>();
 
     private AkkademyDb() {
-        receive(ReceiveBuilder.
+    }
+
+    @Override
+    public Receive createReceive() {
+        return receiveBuilder().
                         match(Connected.class, message -> {
                             log.info("Received Connected request: {}", message);
                             sender().tell(new Connected(), self());
@@ -47,8 +50,7 @@ public class AkkademyDb extends AbstractActor {
                         matchAny(o -> {
                             log.info("unknown message: " + o);
                             sender().tell(new Status.Failure(new ClassNotFoundException()), self());
-                        }).build()
-        );
+                        }).build();
     }
 
     private void handleSetRequest(SetRequest message) {

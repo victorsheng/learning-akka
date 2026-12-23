@@ -1,7 +1,6 @@
 package com.example;
 
-import akka.actor.ActorSystem;
-import akka.agent.Agent;
+import org.apache.pekko.actor.ActorSystem;
 
 public class JavaAgentExample {
     public static void apply() throws Exception{
@@ -10,7 +9,7 @@ public class JavaAgentExample {
 
         final Integer ammountToWithdraw = 20;
 
-        account.send(new akka.dispatch.Mapper<Integer, Integer>() {
+        account.send(new org.apache.pekko.dispatch.Mapper<Integer, Integer>() {
             public Integer apply(Integer i) {
                 if(ammountToWithdraw <= i)
                     return i - ammountToWithdraw;
@@ -22,7 +21,7 @@ public class JavaAgentExample {
         Thread.sleep(1000);
         System.out.println(account.get()); //5
 
-        account.send(new akka.dispatch.Mapper<Integer, Integer>() {
+        account.send(new org.apache.pekko.dispatch.Mapper<Integer, Integer>() {
             public Integer apply(Integer i) {
                 if(ammountToWithdraw <= i)
                     return i - ammountToWithdraw;

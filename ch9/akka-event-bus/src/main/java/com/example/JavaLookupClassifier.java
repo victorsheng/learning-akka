@@ -1,7 +1,7 @@
 package com.example;
 
-import akka.actor.ActorRef;
-import akka.event.japi.LookupEventBus;
+import org.apache.pekko.actor.ActorRef;
+import org.apache.pekko.event.japi.LookupEventBus;
 
 public class JavaLookupClassifier extends LookupEventBus<EventBusMessage, ActorRef, String> {
 

@@ -1,7 +1,7 @@
 package com.akkademy
 
-import akka.actor.{Actor, ActorSystem, Props, Status}
-import akka.event.Logging
+import org.apache.pekko.actor.{Actor, ActorSystem, Props, Status}
+import org.apache.pekko.event.Logging
 import com.akkademy.messages.{GetRequest, KeyNotFoundException, SetRequest}
 import com.typesafe.config.ConfigFactory
 

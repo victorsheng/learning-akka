@@ -1,11 +1,9 @@
 package com.akkademy;
 
-import akka.actor.*;
-import akka.japi.pf.ReceiveBuilder;
-import akka.util.Timeout;
+import org.apache.pekko.actor.*;
+import org.apache.pekko.util.Timeout;
 import com.akkademy.messages.GetRequest;
 import com.akkademy.messages.SetRequest;
-import scala.PartialFunction;
 
 import java.util.concurrent.TimeoutException;
 
@@ -31,8 +29,9 @@ public class TellDemoArticleParser extends AbstractActor {
      * @return
      */
 
-    public PartialFunction receive() {
-        return ReceiveBuilder.
+    @Override
+    public Receive createReceive() {
+        return receiveBuilder().
                 match(ParseArticle.class, msg -> {
                     ActorRef extraActor = buildExtraActor(sender(), msg.url);
                     cacheActor.tell(new GetRequest(msg.url), extraActor);
@@ -52,9 +51,10 @@ public class TellDemoArticleParser extends AbstractActor {
     private ActorRef buildExtraActor(ActorRef senderRef, String uri){
 
         class MyActor extends AbstractActor {
-            public MyActor() {
-            receive(ReceiveBuilder
-                        .matchEquals(String.class, x -> x.equals("timeout"), x -> { //if we get timeout, then fail
+            @Override
+            public Receive createReceive() {
+                return receiveBuilder()
+                        .match(String.class, x -> x.equals("timeout"), x -> { //if we get timeout, then fail
                             senderRef.tell(new Status.Failure(new TimeoutException("timeout!")), self());
                             context().stop(self());
                         })
@@ -75,7 +75,7 @@ public class TellDemoArticleParser extends AbstractActor {
                         .matchAny(t -> { //We can get a cache miss
                             System.out.println("ignoring msg: " + t.getClass());
                         })
-                        .build());
+                        .build();
             }
         }
 

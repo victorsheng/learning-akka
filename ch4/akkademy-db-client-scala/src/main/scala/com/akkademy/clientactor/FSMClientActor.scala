@@ -1,6 +1,6 @@
 package com.akkademy.clientactor
 
-import akka.actor.FSM
+import org.apache.pekko.actor.FSM
 import com.akkademy.clientactor.StateContainerTypes.RequestQueue
 import com.akkademy.messages
 import com.akkademy.messages._

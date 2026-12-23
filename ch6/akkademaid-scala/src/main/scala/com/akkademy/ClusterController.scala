@@ -1,9 +1,9 @@
 package com.akkademy
 
-import akka.actor.Actor
-import akka.cluster.Cluster
-import akka.cluster.ClusterEvent.{UnreachableMember, MemberEvent}
-import akka.event.Logging
+import org.apache.pekko.actor.Actor
+import org.apache.pekko.cluster.Cluster
+import org.apache.pekko.cluster.ClusterEvent.{UnreachableMember, MemberEvent}
+import org.apache.pekko.event.Logging
 
 class ClusterController extends Actor {
   val log = Logging(context.system, this)

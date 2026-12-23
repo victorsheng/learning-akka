@@ -1,35 +1,38 @@
 package com.akkademy;
 
-import akka.actor.ActorRef;
-import akka.actor.ActorSelection;
-import akka.actor.ActorSystem;
-import akka.contrib.pattern.ClusterClient;
-import akka.pattern.Patterns;
-import akka.util.Timeout;
-import scala.concurrent.Await;
-import scala.concurrent.Future;
-import scala.concurrent.duration.Duration;
+import org.apache.pekko.actor.ActorRef;
+import org.apache.pekko.actor.ActorPath;
+import org.apache.pekko.actor.ActorPaths;
+import org.apache.pekko.actor.ActorSystem;
+import org.apache.pekko.cluster.client.ClusterClient;
+import org.apache.pekko.cluster.client.ClusterClientSettings;
+import org.apache.pekko.pattern.Patterns;
 
+import java.time.Duration;
 import java.util.HashSet;
 import java.util.Set;
+import java.util.concurrent.TimeUnit;
 
 public class ArticleParseClusterClient {
 
     public static void main(String[] args) throws Exception {
-        Timeout timeout = new Timeout(Duration.create(5, "seconds"));
+        Duration timeout = Duration.ofSeconds(5);
 
         ActorSystem system = ActorSystem.create("clientSystem");
 
-        Set<ActorSelection> initialContacts = new HashSet<ActorSelection>();
-        initialContacts.add(system.actorSelection("akka.tcp://Akkademy@127.0.0.1:2552/user/receptionist"));
-        initialContacts.add(system.actorSelection("akka.tcp://Akkademy@127.0.0.1:2551/user/receptionist"));
+        Set<ActorPath> initialContacts = new HashSet<ActorPath>();
+        initialContacts.add(ActorPaths.fromString("pekko://Akkademy@127.0.0.1:2552/system/receptionist"));
+        initialContacts.add(ActorPaths.fromString("pekko://Akkademy@127.0.0.1:2551/system/receptionist"));
 
-        ActorRef receptionist = system.actorOf(ClusterClient.defaultProps(initialContacts));
+        ClusterClientSettings settings = ClusterClientSettings.create(system)
+                .withInitialContacts(initialContacts);
+        ActorRef receptionist = system.actorOf(ClusterClient.props(settings), "client");
 
         ClusterClient.Send msg = new ClusterClient.Send("/user/workers", articleToParse, false);
 
-        Future f = Patterns.ask(receptionist, msg, timeout);
-        String result = (String) Await.result(f, timeout.duration());
+        String result = (String) Patterns.ask(receptionist, msg, timeout)
+                .toCompletableFuture()
+                .get(timeout.toMillis(), TimeUnit.MILLISECONDS);
         System.out.println("result: " + result);
     }
 

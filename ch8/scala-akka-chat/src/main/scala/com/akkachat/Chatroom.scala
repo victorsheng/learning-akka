@@ -1,6 +1,6 @@
 package com.akkachat
 
-import akka.actor.Actor
+import org.apache.pekko.actor.Actor
 
 class Chatroom extends Actor {
   var joinedUsers: Seq[UserRef] = Seq.empty

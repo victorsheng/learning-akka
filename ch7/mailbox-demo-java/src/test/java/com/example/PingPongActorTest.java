@@ -7,11 +7,10 @@ import org.junit.Test;
 
 import static org.junit.Assert.assertEquals;
 
-import akka.actor.ActorRef;
-import akka.actor.ActorSystem;
-import akka.actor.Props;
-import akka.testkit.JavaTestKit;
-import scala.concurrent.duration.Duration;
+import org.apache.pekko.actor.ActorRef;
+import org.apache.pekko.actor.ActorSystem;
+import org.apache.pekko.actor.Props;
+import org.apache.pekko.testkit.javadsl.TestKit;
 
 import com.example.PingActor;
 import com.example.PongActor;
@@ -27,26 +26,17 @@ public class PingPongActorTest {
 
     @AfterClass
     public static void tearDown() {
-        JavaTestKit.shutdownActorSystem(system);
+        TestKit.shutdownActorSystem(system);
         system = null;
     }
 
     @Test
     public void testPingActor() {
-        new JavaTestKit(system) {{
+        new TestKit(system) {{
             final ActorRef pingActor = system.actorOf(PingActor.props());
             pingActor.tell(new PongActor.PongMessage("pong"), getRef());
 
-            final String pingResult = new ExpectMsg<String>("ping message") {
-                // do not put code outside this method, will run afterwards
-                protected String match(Object in) {
-                    if (in instanceof PingActor.PingMessage) {
-                        PingActor.PingMessage ping = (PingActor.PingMessage) in;
-                        return ping.getText();
-                    }
-                    throw noMatch();
-                }
-            }.get(); // this extracts the received message
+            final String pingResult = expectMsgClass(PingActor.PingMessage.class).getText(); // this extracts the received message
 
             assertEquals("ping", pingResult);
         }};
@@ -54,20 +44,11 @@ public class PingPongActorTest {
 
     @Test
     public void testPongActor() {
-        new JavaTestKit(system) {{
+        new TestKit(system) {{
             final ActorRef pongActor = system.actorOf(PongActor.props());
             pongActor.tell(new PingActor.PingMessage("ping"), getRef());
 
-            final String pongResult = new ExpectMsg<String>("pong message") {
-                // do not put code outside this method, will run afterwards
-                protected String match(Object in) {
-                    if (in instanceof PongActor.PongMessage) {
-                        PongActor.PongMessage pong = (PongActor.PongMessage) in;
-                        return pong.getText();
-                    }
-                    throw noMatch();
-                }
-            }.get(); // this extracts the received message
+            final String pongResult = expectMsgClass(PongActor.PongMessage.class).getText(); // this extracts the received message
 
             assertEquals("pong", pongResult);
         }};

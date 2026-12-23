@@ -1,7 +1,6 @@
 package com.example
 
-import akka.actor.ActorSystem
-import akka.agent.Agent
+import org.apache.pekko.actor.ActorSystem
 
 object ScalaAgentExample {
   val system = ActorSystem()

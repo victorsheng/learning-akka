@@ -1,8 +1,8 @@
 package com.akkademy
 
-import akka.actor.Actor
-import akka.pattern.ask
-import akka.util.Timeout
+import org.apache.pekko.actor.Actor
+import org.apache.pekko.pattern.ask
+import org.apache.pekko.util.Timeout
 import com.akkademy.messages.{GetRequest, SetRequest}
 
 import scala.concurrent.Future
@@ -56,7 +56,7 @@ class AskDemoArticleParser(cacheActorPath: String,
           cacheActor ! SetRequest(uri, x.body)
           senderRef ! x
         case scala.util.Failure(t) =>
-          senderRef ! akka.actor.Status.Failure(t)
+          senderRef ! org.apache.pekko.actor.Status.Failure(t)
         case x =>
           println("unknown message! " + x)
       }

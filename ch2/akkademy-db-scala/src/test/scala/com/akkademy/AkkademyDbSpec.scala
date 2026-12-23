@@ -1,16 +1,18 @@
 package com.akkademy
 
-import akka.actor.ActorSystem
-import akka.pattern.ask
-import akka.testkit.TestActorRef
-import akka.util.Timeout
+import org.apache.pekko.actor.ActorSystem
+import org.apache.pekko.pattern.ask
+import org.apache.pekko.testkit.TestActorRef
+import org.apache.pekko.util.Timeout
 import com.akkademy.messages.SetRequest
-import org.scalatest.{FunSpecLike, Matchers}
+import org.scalatest.funspec.AnyFunSpecLike
+import org.scalatest.matchers.should.Matchers
 
 import scala.concurrent.Await
 import scala.concurrent.duration._
+import scala.language.postfixOps
 
-class AkkademyDbSpec extends FunSpecLike with Matchers {
+class AkkademyDbSpec extends AnyFunSpecLike with Matchers {
   implicit val system = ActorSystem()
   implicit val timeout = Timeout(5 seconds)
 
@@ -29,6 +31,7 @@ class AkkademyDbSpec extends FunSpecLike with Matchers {
   describe("revert") {
     describe("normal request") {
       it("abcdef") {
+        import scala.concurrent.ExecutionContext.Implicits.global
         val actorRef = TestActorRef(new com.akkademy.RevertString)
         val future = actorRef ? "abcdef"
         future onComplete {
@@ -43,7 +46,7 @@ class AkkademyDbSpec extends FunSpecLike with Matchers {
           case body => body should equal("unkown message")
         }
       }
-      it(" int not string ") {
+      it(" int not string (await) ") {
         val actorRef = TestActorRef(new com.akkademy.RevertString)
         val future = actorRef ? 123
 //        future.map(x => println(x))

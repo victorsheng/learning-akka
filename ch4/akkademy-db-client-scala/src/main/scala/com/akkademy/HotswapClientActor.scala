@@ -1,6 +1,6 @@
 package com.akkademy
 
-import akka.actor.{Actor, Stash}
+import org.apache.pekko.actor.{Actor, Stash}
 import com.akkademy.messages.{Connected, Request}
 
 /**

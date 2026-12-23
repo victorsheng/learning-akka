@@ -1,12 +1,12 @@
 package com.akkademy;
 
-import akka.actor.AbstractActor;
-import akka.actor.Status;
-import akka.japi.pf.ReceiveBuilder;
+import org.apache.pekko.actor.AbstractActor;
+import org.apache.pekko.actor.Status;
 
 public class ArticleParseActor extends AbstractActor {
-    private ArticleParseActor() {
-        receive(ReceiveBuilder.
+    @Override
+    public Receive createReceive() {
+        return receiveBuilder().
                 match(String.class, html -> {
                             System.out.println(ArticleParser.apply(html).orElse("empty?"));
 
@@ -18,7 +18,7 @@ public class ArticleParseActor extends AbstractActor {
                 matchAny(x -> {
                     System.out.println("GOT A MSG!!! " + x);
                 }).
-                build());
+                build();
     }
 }
 

@@ -1,14 +1,16 @@
 package com.akkademy
 
-import akka.actor.ActorSystem
-import akka.testkit.TestActorRef
-import akka.util.Timeout
+import org.apache.pekko.actor.ActorSystem
+import org.apache.pekko.testkit.TestActorRef
+import org.apache.pekko.util.Timeout
 import com.akkademy.messages.{GetRequest, SetRequest}
-import org.scalatest.{FunSpecLike, Matchers}
+import org.scalatest.funspec.AnyFunSpecLike
+import org.scalatest.matchers.should.Matchers
 
 import scala.concurrent.duration._
+import scala.language.postfixOps
 
-class AkkademyDbSpec extends FunSpecLike with Matchers {
+class AkkademyDbSpec extends AnyFunSpecLike with Matchers {
   implicit val system = ActorSystem()
   implicit val timeout = Timeout(5 seconds)
 

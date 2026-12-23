@@ -1,11 +1,13 @@
 package com.example
 
-import akka.actor.ActorSystem
-import akka.pattern.CircuitBreaker
-import akka.pattern.ask
-import akka.util.Timeout
+import org.apache.pekko.actor.ActorSystem
+import org.apache.pekko.pattern.CircuitBreaker
+import org.apache.pekko.pattern.ask
+import org.apache.pekko.util.Timeout
 import com.example.PingActor.PingMessage
+import scala.concurrent.Await
 import scala.concurrent.duration._
+import scala.language.postfixOps
 
 /**
  * Modified version of the new project from typesafe demonstrating mailbox config
@@ -16,7 +18,7 @@ object ApplicationMain extends App {
   implicit val ec = system.dispatcher//used by circuit breaker
   implicit val timeout = Timeout(2 seconds)//used by ask
 
-  val pingActorWithMailbox = system.actorOf(PingActor.props.withMailbox("akka.actor.boundedmailbox"), "pingActor")
+  val pingActorWithMailbox = system.actorOf(PingActor.props.withMailbox("pekko.actor.boundedmailbox"), "pingActor")
   pingActorWithMailbox ! PingActor.Initialize
 
   val pongActor = system.actorOf(PongActor.props, "pongactor2")
@@ -43,5 +45,5 @@ object ApplicationMain extends App {
 
   //play around with sending futures and see how the breaker responds
   Thread.sleep(1000)
-  system.awaitTermination()
+  Await.result(system.whenTerminated, Duration.Inf)
 }

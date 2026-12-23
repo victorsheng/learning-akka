@@ -1,14 +1,16 @@
 package com.akkademy
 
-import akka.actor.{Props, ActorRef, ActorSystem}
-import akka.routing.{BalancingPool, RoundRobinGroup}
+import org.apache.pekko.actor.{Props, ActorRef, ActorSystem}
+import org.apache.pekko.routing.{BalancingPool, RoundRobinGroup}
 import com.akkademy.TestHelper.TestCameoActor
-import org.scalatest.{Matchers, FlatSpec}
+import org.scalatest.flatspec.AnyFlatSpec
+import org.scalatest.matchers.should.Matchers
 import scala.concurrent.duration._
+import scala.language.postfixOps
 
 import scala.concurrent.{Await, Promise}
 
-class BalancingPoolSpec extends FlatSpec with Matchers {
+class BalancingPoolSpec extends AnyFlatSpec with Matchers {
   val system = ActorSystem()
 
   "BalancingPool" should "do work concurrently" in {

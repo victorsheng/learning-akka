@@ -1,7 +1,7 @@
 package com.akkademy
 
-import akka.actor._
-import akka.event.Logging
+import org.apache.pekko.actor._
+import org.apache.pekko.event.Logging
 import com.akkademy.messages.{KeyNotFoundException, GetRequest, SetRequest}
 import scala.collection.mutable.HashMap
 

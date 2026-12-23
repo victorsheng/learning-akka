@@ -12,10 +12,10 @@ The akkademy-db-java and akkademy-db-scala projects have been updated to 0.1.0-S
 You'll need to publish local the library.
 
     cd akkademy-db-java
-    activator publish-local
+    sbt publishLocal
 
     cd akkademy-db-scala
-    activator publish-local
+    sbt publishLocal
 
 Inventory
 ---------
@@ -28,4 +28,4 @@ Running the Tests
 -----------------
 After publishing the db, you can run the tests:
 
-    activator test
+    sbt test

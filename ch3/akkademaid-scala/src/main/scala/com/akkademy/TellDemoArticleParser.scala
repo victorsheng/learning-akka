@@ -2,9 +2,9 @@ package com.akkademy
 
 import java.util.concurrent.TimeoutException
 
-import akka.actor.Status.Failure
-import akka.actor.{Actor, ActorRef, Props}
-import akka.util.Timeout
+import org.apache.pekko.actor.Status.Failure
+import org.apache.pekko.actor.{Actor, ActorRef, Props}
+import org.apache.pekko.util.Timeout
 import com.akkademy.messages.{GetRequest, SetRequest}
 
 class TellDemoArticleParser(cacheActorPath: String,

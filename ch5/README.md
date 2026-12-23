@@ -14,7 +14,7 @@ Running the Tests
 ### akkademaid-java
 Run the tests
     cd akkademaid-java
-    activator test
+    sbt test
 
 #### Expected Output
 
@@ -27,7 +27,7 @@ Run the tests
 ### akkademaid-scala
 Runt the tests
     cd akkademaid-scala
-    activator test
+    sbt test
 
 #### Expected Output
 

@@ -1,14 +1,16 @@
 package com.akkademy
 
-import akka.actor.{ActorRef, ActorSystem, Props}
-import akka.routing._
+import org.apache.pekko.actor.{ActorRef, ActorSystem, Props}
+import org.apache.pekko.routing._
 import com.akkademy.TestHelper.TestCameoActor
-import org.scalatest.{FlatSpec, Matchers}
+import org.scalatest.flatspec.AnyFlatSpec
+import org.scalatest.matchers.should.Matchers
 
 import scala.concurrent.duration._
+import scala.language.postfixOps
 import scala.concurrent.{Await, Promise}
 
-class AssignActorsToDispatcherTest extends FlatSpec with Matchers {
+class AssignActorsToDispatcherTest extends AnyFlatSpec with Matchers {
   val system = ActorSystem()
 
   "ActorsAssignedToDispatcher" should "do work concurrently" in {

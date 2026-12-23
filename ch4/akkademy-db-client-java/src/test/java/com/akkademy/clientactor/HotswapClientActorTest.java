@@ -1,20 +1,22 @@
 package com.akkademy.clientactor;
 
-import akka.actor.ActorSystem;
-import akka.actor.Props;
-import akka.actor.Status;
-import akka.testkit.TestActorRef;
-import akka.testkit.TestProbe;
-import akka.util.Timeout;
+import org.apache.pekko.actor.ActorSystem;
+import org.apache.pekko.actor.Props;
+import org.apache.pekko.actor.Status;
+import org.apache.pekko.testkit.TestActorRef;
+import org.apache.pekko.testkit.TestProbe;
+import org.apache.pekko.util.Timeout;
 import com.akkademy.AkkademyDb;
 import com.akkademy.messages.GetRequest;
 import com.akkademy.messages.SetRequest;
 import com.typesafe.config.ConfigFactory;
 import org.junit.Test;
 
+import java.time.Duration;
+
 public class HotswapClientActorTest {
     ActorSystem system = ActorSystem.create("testSystem", ConfigFactory.defaultReference());
-    Timeout timeout = Timeout.longToTimeout(10000);
+    Timeout timeout = Timeout.create(Duration.ofMillis(10000));
 
     @Test
     public void itShouldSet() throws Exception {

@@ -1,16 +1,15 @@
 package com.akkademy;
 
-import akka.actor.AbstractActor;
-import akka.actor.ActorRef;
-import akka.cluster.Cluster;
-import akka.event.Logging;
-import akka.event.LoggingAdapter;
-import akka.japi.pf.ReceiveBuilder;
+import org.apache.pekko.actor.AbstractActor;
+import org.apache.pekko.actor.ActorRef;
+import org.apache.pekko.cluster.Cluster;
+import org.apache.pekko.event.Logging;
+import org.apache.pekko.event.LoggingAdapter;
 
 import java.util.ArrayList;
 import java.util.List;
 
-import static akka.cluster.ClusterEvent.*   ;
+import static org.apache.pekko.cluster.ClusterEvent.*   ;
 
 public class ClusterController extends AbstractActor {
     protected final LoggingAdapter log = Logging.getLogger(context().system(), this);
@@ -29,8 +28,9 @@ public class ClusterController extends AbstractActor {
         cluster.unsubscribe(self());
     }
 
-    private ClusterController(){
-        receive(ReceiveBuilder.
+    @Override
+    public Receive createReceive() {
+        return receiveBuilder().
                         match(MemberEvent.class, message -> {
                             if(message.getClass() == MemberUp.class){
                                 System.out.println("member up: " + message.member().address());
@@ -39,7 +39,6 @@ public class ClusterController extends AbstractActor {
                         }).
                         match(UnreachableMember.class, message -> {
                             log.info("UnreachableMember: {}", message);
-                        }).build()
-        );
+                        }).build();
     }
 }

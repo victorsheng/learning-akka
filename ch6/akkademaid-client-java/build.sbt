@@ -2,12 +2,14 @@ name := """akkademaid-client-java"""
 
 version := "1.0"
 
-scalaVersion := "2.11.6"
+scalaVersion := "2.13.18"
+
+lazy val pekkoVersion = "1.7.1"
 
 libraryDependencies ++= Seq(
-  "com.typesafe.akka" %% "akka-actor" % "2.3.7",
-  "com.typesafe.akka" %% "akka-cluster" % "2.3.7",
-  "com.typesafe.akka" %% "akka-contrib" % "2.3.7",
-  "junit"             % "junit"           % "4.12"  % "test",
-  "com.novocode"      % "junit-interface" % "0.11"  % "test"
+  "org.apache.pekko" %% "pekko-actor" % pekkoVersion,
+  "org.apache.pekko" %% "pekko-cluster" % pekkoVersion,
+  "org.apache.pekko" %% "pekko-cluster-tools" % pekkoVersion,
+  "junit"             % "junit"           % "4.13.2"  % "test",
+  "com.github.sbt"    % "junit-interface" % "0.13.3"  % "test"
 )

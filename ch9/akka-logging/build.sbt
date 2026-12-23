@@ -2,11 +2,13 @@ name := """akka-logging"""
 
 version := "1.0"
 
-scalaVersion := "2.11.6"
+scalaVersion := "2.13.18"
+
+lazy val pekkoVersion = "1.7.1"
 
 libraryDependencies ++= Seq(
-  "com.typesafe.akka" %% "akka-actor" % "2.3.11",
-  "ch.qos.logback" % "logback-classic" % "1.0.0" % "runtime",
-  "com.typesafe.akka" %% "akka-slf4j" % "2.3.11",
-  "com.typesafe.akka" %% "akka-testkit" % "2.3.11" % "test",
-  "org.scalatest" %% "scalatest" % "2.2.4" % "test")
+  "org.apache.pekko" %% "pekko-actor" % pekkoVersion,
+  "ch.qos.logback" % "logback-classic" % "1.3.16" % "runtime",
+  "org.apache.pekko" %% "pekko-slf4j" % pekkoVersion,
+  "org.apache.pekko" %% "pekko-testkit" % pekkoVersion % "test",
+  "org.scalatest" %% "scalatest" % "3.2.20" % "test")

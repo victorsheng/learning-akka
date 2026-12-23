@@ -2,24 +2,16 @@ name := """akkademaid-scala"""
 
 version := "1.0"
 
-scalaVersion := "2.12.6"
+scalaVersion := "2.13.18"
 
-lazy val akkaVersion = "2.5.16"
-lazy val akkaHttpVersion = "10.0.10"
+lazy val pekkoVersion = "1.7.1"
 
 
 // Change this to another test framework if you prefer
 libraryDependencies ++= Seq(
-//  "com.typesafe.akka" % "akka-stream-experimental_2.11" % "1.0-M4",
-//  "com.typesafe.akka" % "akka-http-experimental_2.11" % "1.0-M4",
-//  "com.typesafe.akka" % "akka-http-core-experimental_2.11" % "1.0-M4",
-  "com.typesafe.akka" %% "akka-http" % akkaHttpVersion,
-  "com.typesafe.akka" % "akka-http-core_2.12" % akkaHttpVersion,
+  "org.apache.pekko" %% "pekko-actor" % pekkoVersion,
 //  "com.akkademy-db"   %% "akkademy-db-scala"     % "0.0.1-SNAPSHOT",
   "com.syncthemall" % "boilerpipe" % "1.2.2",
-  "org.scalatest" %% "scalatest" % "3.0.5" % "test",
-  "com.typesafe.akka" %% "akka-testkit" % akkaVersion % "test"
+  "org.scalatest" %% "scalatest" % "3.2.20" % "test",
+  "org.apache.pekko" %% "pekko-testkit" % pekkoVersion % "test"
 )
-// Uncomment to use Akka
-//libraryDependencies += "com.typesafe.akka" % "akka-actor_2.11" % "2.3.9"
-

@@ -1,14 +1,13 @@
 package pong;
 
-import akka.actor.AbstractActor;
-import akka.actor.ActorRef;
-import akka.actor.Status;
-import akka.japi.pf.ReceiveBuilder;
-import scala.PartialFunction;
+import org.apache.pekko.actor.AbstractActor;
+import org.apache.pekko.actor.ActorRef;
+import org.apache.pekko.actor.Status;
 
 public class JavaPongActor extends AbstractActor {
-    public PartialFunction receive() {
-        return ReceiveBuilder.
+    @Override
+    public Receive createReceive() {
+        return receiveBuilder().
                 matchEquals("Ping", s ->
                                 sender().tell("Pong", ActorRef.noSender())).
                 matchAny(x ->

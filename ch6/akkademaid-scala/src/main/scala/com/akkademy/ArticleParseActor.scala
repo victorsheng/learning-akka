@@ -1,6 +1,6 @@
 package com.akkademy
 
-import akka.actor.Actor
+import org.apache.pekko.actor.Actor
 
 class ArticleParseActor extends Actor{
   override def receive: Receive = {
